@@ -50,12 +50,19 @@ class Questao {
         const result = await pool.query('SELECT * FROM vw_questoes_completas WHERE NOMETOPICO ILIKE $1', [`%${topico}%`]);
         return result.rows;
     }
-
-    static async viewSearchEnunciado(palavra) {
-        const result = await pool.query('SELECT * FROM vw_questoes_completas WHERE Enunciado ILIKE $1', [`%${palavra}%`]);
-        return result.rows;
-    }
-
+static async viewSearchGeral(palavra) {
+    // No PostgreSQL usamos $1 para parâmetros e ILIKE para ignorar maiúsculas/minúsculas
+    const sql = `
+        SELECT * FROM vw_questoes_completas 
+        WHERE "enunciado" ILIKE $1 
+           OR "resposta" ILIKE $1
+    `;
+    
+    const termo = `%${palavra}%`;
+    // Usamos 'pool.query' (que é o que você importou no topo do arquivo)
+    const result = await pool.query(sql, [termo]);
+    return result.rows;
+}
     static async viewDetalhada() {
         const result = await pool.query(`
             SELECT q.idc AS ID_QUESTAO, t.destop AS NOME_TOPICO, q.enunciado AS ENUNCIADO, q.resposta AS RESPOSTA

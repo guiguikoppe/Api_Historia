@@ -23,6 +23,5 @@ router.get('/view/all', questaoController.viewListar);
 router.get('/view/detalhada', questaoController.viewDetalhada);
 router.get('/view/buscar/disciplina', questaoController.viewBuscarPorDisciplina);
 router.get('/view/buscar/topico', questaoController.viewBuscarPorTopico);
-router.get('/view/buscar/enunciado', questaoController.viewBuscarPorEnunciado);
-
+router.get('/view/buscar', questaoController.viewBuscarGeral);
 module.exports = router;

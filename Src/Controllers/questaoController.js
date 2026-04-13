@@ -84,16 +84,29 @@ const questaoController = {
         }
     },
 
-    async viewBuscarPorEnunciado(req, res) {
-        try {
-            const { palavra } = req.query;
-            if (!palavra) return res.status(400).json({ success: false, error: 'Parâmetro "palavra" é obrigatório' });
-            const questoes = await Questao.viewSearchEnunciado(palavra);
-            res.json({ success: true, count: questoes.length, data: questoes });
-        } catch (error) {
-            res.status(500).json({ success: false, error: error.message });
+async viewBuscarGeral(req, res) {
+    try {
+        const { palavra } = req.query;
+
+        if (!palavra) {
+            return res.status(400).json({ 
+                success: false, 
+                error: 'O termo de busca (palavra) é obrigatório.' 
+            });
         }
-    },
+
+        // Chama o método do Model que faz o OR no SQL
+        const questoes = await Questao.viewSearchGeral(palavra);
+
+        res.json({ 
+            success: true, 
+            count: questoes.length, 
+            data: questoes 
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+},
 
     async viewDetalhada(req, res) {
         try {
